@@ -4,8 +4,10 @@
             background: black;
             color: white;
             width: 100vw;
-            position: absolute;
-            top: 0px;
+            position: fixed;
+            top: 50px;
+            z-index: 100;
+            box-sizing: border-box;
         }
     </style>
     <div if={displayCookieAlert} class="alert alert-dismissible fade show text-center" id="cookie-banner" role="alert">
