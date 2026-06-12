@@ -4,6 +4,14 @@
     font-size: 5em;
 }
 
-#featurepopup .summary { 
+#featurepopup .summary {
     font-size: small;
 }
+
+/* === 统一图标控件交互状态 === */
+.icon-btn{position:relative;cursor:pointer;transition:background-color .15s ease}
+.icon-btn::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:0 0;transition:background-color .15s ease;pointer-events:none}
+.icon-btn:hover::after{background:rgba(255,255,255,.15)}
+.icon-btn:focus,.icon-btn:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #17a2b8}
+.icon-btn.icon-btn-active{background-color:rgba(255,127,80,.5)}
+.thumb-selected{opacity:1!important;border-color:#17a2b8!important}

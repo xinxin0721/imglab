@@ -13,10 +13,6 @@
       cursor: pointer;
     }
 
-    .zoom-button:not(.zoom-selected):hover {
-      background: grey;
-    }
-
     input[type="text"] {
       border: 0px;
       text-align: center;
@@ -24,16 +20,16 @@
     }
   </style>
   <div class="zoom-bar">
-    <div class="zoom-button">
+    <div class="zoom-button icon-btn" tabindex="0" data-toggle="tooltip" data-placement="bottom" title="Zoom In">
       <img src="img/icons/zoomin.svg" data-zoom-type="in" onclick={ zoom }>
     </div>
     <div>
       <input id="zoom-scale" type='text' disabled value="100%" maxlength="4" size="4" />
     </div>
-    <div class="zoom-button">
+    <div class="zoom-button icon-btn" tabindex="0" data-toggle="tooltip" data-placement="bottom" title="Zoom Out">
       <img src="img/icons/zoomout.svg" data-zoom-type="out" onclick={ zoom }>
     </div>
-    <div class="zoom-button">
+    <div class="zoom-button icon-btn" tabindex="0" data-toggle="tooltip" data-placement="bottom" title="Reset Zoom">
       <div class="tool-icon icon-cw" data-zoom-type="reset" onclick={ zoom } />
     </div>
   </div>
@@ -72,6 +68,9 @@
     }
 
     this.on('mount', function () {
+      // Initialize Bootstrap tooltips
+      $(tag.root).find('[data-toggle="tooltip"]').tooltip();
+
       //reset the input box's value according to image scale
       if (imgSelected) $("#zoom-scale").val(Math.round(imgSelected.size.imageScale * 100) + '%');
     });

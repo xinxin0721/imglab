@@ -1,6 +1,12 @@
 <shortcuts>
-        <i class="icon-keyboard"  onclick={showkeymaps}></i>
+        <span class="icon-btn" tabindex="0" style="display:inline-block; padding: 4px;">
+            <i class="icon-keyboard" data-toggle="tooltip" data-placement="bottom" title="Keyboard Shortcuts" onclick={showkeymaps}></i>
+        </span>
     <script>
+        this.on('mount', function(){
+            $(this.root).find('[data-toggle="tooltip"]').tooltip();
+        });
+
         this.showkeymaps = function(){
             $.dialog({
                 title: 'Keymap',

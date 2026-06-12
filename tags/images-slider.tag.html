@@ -5,21 +5,21 @@
         }
     </style>
     <div style="width: 50px;  text-align: center; padding: 10px;">
-        <label class="btn-bs-file">
-            <i class="icon-picture" style="font-size: 1.5em"></i>
+        <label class="btn-bs-file icon-btn" tabindex="0">
+            <i class="icon-picture" style="font-size: 1.5em" data-toggle="tooltip" data-placement="top" title="Import Images"></i>
             <input id="browseImages" type="file" class="filebutton" accept="image/*" onchange={ readImageFiles }
                 multiple />
         </label>
 
-        <label class="btn-bs-file">
-            <i class="icon-folder-open-empty" style="font-size: 1.5em"></i>
+        <label class="btn-bs-file icon-btn" tabindex="0">
+            <i class="icon-folder-open-empty" style="font-size: 1.5em" data-toggle="tooltip" data-placement="top" title="Import Folder"></i>
             <input type="file" id="image_folder" webkitdirectory mozdirectory msdirectory odirectory directory
                 onchange={ readImageFiles }>
         </label>
     </div>
     <div id="leftpaddle" class="align-middle" style="height: 100%;">
-        <span style="width: 50px; height: 90px;">
-            <i class="icon-left-open" style="font-size: 1.5em"></i>
+        <span class="icon-btn" tabindex="0" style="display:inline-block; width: 50px; height: 90px;">
+            <i class="icon-left-open" style="font-size: 1.5em" data-toggle="tooltip" data-placement="top" title="Previous Image"></i>
         </span>
     </div>
     <div class="photolist-wrapper " style="width: calc(100% - 160px); height: 90px;">
@@ -32,8 +32,8 @@
         </div>
     </div>
     <div id="rightpaddle" class="align-middle" style="height: 100%;">
-        <span style="width: 50px; height: 90px;">
-            <i class="icon-right-open" style="font-size: 1.5em"></i>
+        <span class="icon-btn" tabindex="0" style="display:inline-block; width: 50px; height: 90px;">
+            <i class="icon-right-open" style="font-size: 1.5em" data-toggle="tooltip" data-placement="top" title="Next Image"></i>
         </span>
     </div>
 
@@ -48,6 +48,8 @@
         tag.loadIntoWorkArea = loadIntoWorkArea;
 
         this.on('mount', function () {
+            // Initialize Bootstrap tooltips
+            $(tag.root).find('[data-toggle="tooltip"]').tooltip();
 
             $("#leftpaddle").click(function (e) {
                 tag.slideleft(e);
@@ -174,6 +176,10 @@
 
         function loadIntoWorkArea(e) {
             imgSelected = tag.thumbnails[e.item.index];
+
+            // Update thumbnail selected state
+            $("#photolist img").removeClass("thumb-selected");
+            $("#thumbnail_" + e.item.index).addClass("thumb-selected");
 
             let preZoom = localStorage.getItem("zoom");
 

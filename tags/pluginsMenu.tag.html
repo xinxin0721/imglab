@@ -1,11 +1,15 @@
 <plugins-menu>
     <div class="dropdown" style="float:right;">
-        <div class="dropbtn" ><i class="icon-puzzle" ></i></div>
+        <div class="dropbtn icon-btn" tabindex="0"><i class="icon-puzzle" data-toggle="tooltip" data-placement="bottom" title="Plugins"></i></div>
         <div class="dropdown-content" >
             <a href="#" each={ plugin in plugins} onclick={ loadPlugin } >{ plugin.title }</a>
         </div>
     </div>
     <script>
+        this.on('mount', function(){
+            $(this.root).find('[data-toggle="tooltip"]').tooltip();
+        });
+
         this.loadPlugin = function(e){
             riot.mount('plugin-window',e.item);
         }

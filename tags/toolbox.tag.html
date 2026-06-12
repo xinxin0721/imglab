@@ -10,15 +10,11 @@
             margin: 3px 0px;
             font-size: 1.5em;
         }
-        .tool-selected{
-            background: coral;
-        }
-        .tool-button:not(.tool-selected):hover{
-            background: grey;
-        }
     </style>
 
-    <div each={tool,toolid in tools[opts.tools]} id={ toolid } class="tool-button" onclick={ selectme }>
+    <div each={tool,toolid in tools[opts.tools]} id={ toolid } class="tool-button icon-btn" tabindex="0"
+         data-toggle="tooltip" data-placement="right" title={ tool.title + " — " + tool.desp }
+         onclick={ selectme }>
         <img if={tool.icon} class="tool-icon" src="img/icons/{tool.icon}">
         <i if={tool.icon_font} class="tool-icon {tool.icon_font}" />
         <div>{ tool.title }</div>
@@ -28,6 +24,9 @@
         //this.toolsData = tools[opts.tools];
         var tag = this;
         this.on('mount', function(){
+            // Initialize Bootstrap tooltips for tool buttons
+            $(tag.root).find('[data-toggle="tooltip"]').tooltip();
+
             document.addEventListener('keydown', e => {
                     
                 if (e.key == 'f'  && e.altKey){//featurepoint
@@ -83,13 +82,13 @@
 
         tag.selectme = function (e){
             //TODO: should it unseect all the tools or tools in current toolbox
-            $(".tool-selected").removeClass("tool-selected");
+            $(".icon-btn-active").removeClass("icon-btn-active");
             var toolDetail = tools[opts.tools][e.item.toolid];
             if(toolDetail.selectAction){
                 toolDetail.selectAction();
             }else{
                 selectedTool = toolDetail;
-                $(e.currentTarget).addClass("tool-selected");
+                $(e.currentTarget).addClass("icon-btn-active");
             }
 
             if(toolDetail.actions){

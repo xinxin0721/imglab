@@ -13,7 +13,7 @@
         }
     </style>
     <div class="dropdown" >
-        <div class="dropbtn"><i class="icon-menu" ></i></div>
+        <div class="dropbtn icon-btn" tabindex="0"><i class="icon-menu" data-toggle="tooltip" data-placement="bottom" title="Menu"></i></div>
         <div class="dropdown-content">
             <a href="#" >
                 <label class="btn-bs-file">Open
@@ -44,6 +44,7 @@
 
         //Mapping Keyboard keys
         this.on('mount', function(){
+            $(this.root).find('[data-toggle="tooltip"]').tooltip();
 
             document.addEventListener('keydown', e => {//import
                 if ( (e.key == 'I' || e.key == 'i') && !e.shiftKey && !e.altKey && e.ctrlKey ){
