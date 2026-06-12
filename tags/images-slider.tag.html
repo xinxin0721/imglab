@@ -173,6 +173,7 @@
         }
 
         function loadIntoWorkArea(e) {
+            $("#empty-state-panel").hide();
             imgSelected = tag.thumbnails[e.item.index];
 
             let preZoom = localStorage.getItem("zoom");

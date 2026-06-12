@@ -99,6 +99,49 @@
 					<actionbar></actionbar>
 				</div>
 				<div>
+					<div id="empty-state-panel">
+						<div class="empty-state-content">
+							<div class="empty-state-icon">
+								<i class="icon-picture"></i>
+							</div>
+							<h3 class="empty-state-title">开始标注</h3>
+							<p class="empty-state-subtitle">选择以下方式导入图片</p>
+							<div class="empty-state-actions">
+								<div class="empty-state-card" onclick="document.getElementById('browseImages').click()">
+									<i class="icon-picture"></i>
+									<div class="card-text">
+										<div class="card-title">打开图片</div>
+										<div class="card-desc">选择一张或多张图片文件</div>
+									</div>
+									<span class="card-shortcut">Alt + O</span>
+								</div>
+								<div class="empty-state-card" onclick="document.getElementById('image_folder').click()">
+									<i class="icon-folder-open-empty"></i>
+									<div class="card-text">
+										<div class="card-title">打开文件夹</div>
+										<div class="card-desc">导入整个文件夹的图片</div>
+									</div>
+									<span class="card-shortcut">Ctrl + Alt + O</span>
+								</div>
+								<div class="empty-state-card" onclick="document.getElementById('browse').click()">
+									<i class="icon-doc-text"></i>
+									<div class="card-text">
+										<div class="card-title">导入项目文件</div>
+										<div class="card-desc">导入 JSON / XML / NIMN 标注数据</div>
+									</div>
+									<span class="card-shortcut">Ctrl + I</span>
+								</div>
+							</div>
+							<div class="empty-state-hints">
+								<div class="hint-arrow hint-bottom">
+									<span>↙ 底部按钮也可打开图片和文件夹</span>
+								</div>
+								<div class="hint-arrow hint-menu">
+									<span>↖ 左上角菜单可导入项目文件</span>
+								</div>
+							</div>
+						</div>
+					</div>
 					<workarea></workarea>
 				</div>
 				<div class="grey-border mt-auto" style="height: 100px; width: 100%; margin: 0px 2px;">
