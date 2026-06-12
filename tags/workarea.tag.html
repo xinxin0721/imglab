@@ -1,5 +1,11 @@
 <workarea>
     <style>
+        workarea {
+            position: relative;
+            display: block;
+            min-height: calc(100vh - 190px);
+        }
+
         #work-canvas {
             position: absolute;
             z-index: 1;
@@ -13,7 +19,9 @@
         }
     </style>
 
-    <div id="canvas-container">
+    <empty-state if="{ !imgSelected }"></empty-state>
+
+    <div id="canvas-container" if="{ imgSelected }">
         <img id="img" src={ imgSelected.src } width="{ imgSelected.size.width }" height="{ imgSelected.size.height }" />
         <div id="work-canvas" width="{ imgSelected.size.width }" height="{ imgSelected.size.height }"></div>
         <trackinglines></trackinglines>
@@ -21,6 +29,7 @@
 
     <script>
         var self = this;
+        var canvasInitializing = false;
 
         $(document).on('click', function(event) {
             deselectAll();
@@ -146,6 +155,13 @@
          * Updates workarea when self.update() is called or when workarea changes
          */
         this.on('update', function() {
+            if (!myCanvas) {
+                // Canvas not initialized yet — try to initialize if image is now available
+                if (imgSelected && !canvasInitializing) {
+                    eventBus.trigger('initWorkareaCanvas');
+                }
+                return;
+            }
             myCanvas.clear();
             drawOnCanvas();
         })
@@ -157,9 +173,12 @@
             $(document).off('keyup');
             $(document).off('click');
             eventBus.off('removeWorkAreaFeaturePoint');
+            eventBus.off('initWorkareaCanvas');
         });
 
         this.on('mount', function() {
+            if (!imgSelected) return; // empty state — skip canvas setup
+
             $("#canvas-container img").css("opacity", appConfig.imageOpacity || 1)
             .css({"width": imgSelected.size.scaledWidth, "height": imgSelected.size.scaledHeight});
 
@@ -193,6 +212,38 @@
 
             // Make sure label panel is initially hidden/empty
             eventBus.trigger('unmountLabelPanel');
+
+            // Listen for image load event to initialize canvas when starting from empty state
+            eventBus.off('initWorkareaCanvas');
+            eventBus.on('initWorkareaCanvas', function() {
+                if (imgSelected && !myCanvas && !canvasInitializing) {
+                    canvasInitializing = true;
+                    self.update(); // re-render to show canvas-container
+
+                    $("#canvas-container img").css("opacity", appConfig.imageOpacity || 1)
+                        .css({"width": imgSelected.size.scaledWidth, "height": imgSelected.size.scaledHeight});
+                    $("#work-canvas").attr({"width": imgSelected.size.scaledWidth, "height": imgSelected.size.scaledHeight});
+
+                    myCanvas = new SVG('work-canvas').size(imgSelected.size.scaledWidth, imgSelected.size.scaledHeight);
+
+                    drawOnCanvas();
+
+                    myCanvas.on('mousedown', function(event) {
+                        deselectAll();
+                        if (selectedTool && selectedTool.type !== "point" && !alreadyDrawing && selectedTool.drawable) {
+                            var currentTool = selectedTool.create(event, myCanvas);
+                            moveOnlyOnMoveTool(currentTool);
+                            attachShapeListener(currentTool);
+                            if (currentTool.type !== 'polygon') currentTool.draw(event);
+                            selectedElement = currentTool;
+                        }
+                    });
+                    myCanvas.on('mouseup', function(event) {
+                        if (selectedTool && selectedElement) selectedElement.draw(event);
+                    });
+                    canvasInitializing = false;
+                }
+            });
 
             // Listen to label point selection
             eventBus.on('selectFeaturePoint', (f_point_id, parent_id) => {

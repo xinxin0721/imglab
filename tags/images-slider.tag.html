@@ -186,6 +186,7 @@
 
             $("#zoom-scale").val(Math.round(imgSelected.size.imageScale * 100) + '%');
             riot.mount("workarea", { img: imgSelected });
+            eventBus.trigger('initWorkareaCanvas');
         }
     </script>
 </images-slider>
