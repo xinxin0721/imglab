@@ -40,7 +40,7 @@ Use the following shortcuts to speed up your work and save yourself some clickin
 *File Management:*
 
 * Alt + O : Open images.
-* Shift + Alt + O : Open image folder.
+* Ctrl + Alt + O : Open image folder.
 * Ctrl + I : Import data file.
 * Ctrl + E : Export data file.
 * Alt + Left/Right Arrow : Navigate through images in the slider.
@@ -60,9 +60,6 @@ Use the following shortcuts to speed up your work and save yourself some clickin
 * Alt + P : Polygon
 * Alt + M : Move
 * Alt + L : Light
-* Alt + E : Ellipse
-* Alt + + (Plus key) : Zoom
-* Alt + W : Magic wand
 
 ![Hotkeys](/img/imglab-hotkeys.gif)
 
