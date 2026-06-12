@@ -14,7 +14,7 @@ function displaySettingsModal(){
         escapeKey: true,
         backgroundDismiss: true,
         useBootstrap : false,
-        boxWidth : 470,
+        boxWidth : '85%',
         onContentReady: function(){
             riot.mount('settings-window');
         }

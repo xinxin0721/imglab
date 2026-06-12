@@ -1,26 +1,14 @@
 function selectFileTypeToSave(){
     $.dialog({
         title: 'Save/Export as',
-        content: `<div style="text-align:center;">
-                    <div>
-                        <button class="btn btn-primary savebtn"  onclick="javascript:saveAsNimn()" id="saveAsNimn">Project file</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary savebtn" onclick="javascript:saveAsDlibXML()" id="saveAsNimn">Dlib XML</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary savebtn" onclick="javascript:saveAsDlibPts()" id="saveAsNimn">Dlib pts</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary savebtn" onclick="javascript:saveAsCOCO()" id="saveAsCOCO">COCO JSON</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary savebtn" onclick="javascript:saveAsPascalVOC()" id="saveAsPascalVOC">Pascal VOC XML</button>
-                    </div>
-                    <div>
-                        <button class="btn btn-primary savebtn" onclick="javascript:saveAsYoloV5Pytorch()" id="saveAsYoloV5Pytorch">YOLO V5 Pytorch</button>
-                    </div>
-                <div>`,
+        content: `<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0;">
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsNimn()">Project file</button>
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsDlibXML()">Dlib XML</button>
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsDlibPts()">Dlib pts</button>
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsCOCO()">COCO JSON</button>
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsPascalVOC()">Pascal VOC XML</button>
+                    <button class="btn btn-primary savebtn" onclick="javascript:saveAsYoloV5Pytorch()">YOLO V5 Pytorch</button>
+                </div>`,
         escapeKey: true,
         backgroundDismiss: true,
     });

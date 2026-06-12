@@ -55,7 +55,7 @@
 
 .savebtn {
     margin: 10px;
-    width: 150px;
+    min-width: 150px;
 }
 
 i{
@@ -143,6 +143,60 @@ ul.ui-menu{
     display: none;
 }
 .ui-helper-hidden {
-    display: none; 
+    display: none;
 }
 /* End JQUERY autocomplete */
+
+/* ===== Responsive Modal Layout ===== */
+
+/* 768px 及以下（平板及小屏） */
+@media (max-width: 768px) {
+    .jconfirm .jconfirm-box {
+        max-width: 95vw !important;
+    }
+    .savebtn {
+        width: auto;
+        min-width: 120px;
+        flex: 1 1 auto;
+    }
+    .keymap-scroll {
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+    .keymap-scroll table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .keymap-scroll td {
+        padding: 4px 8px;
+        word-break: break-word;
+    }
+    .jconfirm .jconfirm-content {
+        overflow-x: hidden;
+    }
+    #settings-wrapper .row {
+        flex-wrap: wrap;
+    }
+    #settings-wrapper .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* 480px 及以下（手机竖屏，含 375px） */
+@media (max-width: 480px) {
+    .jconfirm .jconfirm-box {
+        width: 98vw !important;
+        max-width: 98vw !important;
+    }
+    .jconfirm .jconfirm-content {
+        font-size: 0.9em;
+    }
+    .savebtn {
+        width: 100%;
+        margin: 5px 0;
+    }
+    .keymap-scroll {
+        max-height: 40vh;
+    }
+}

@@ -5,6 +5,7 @@
             $.dialog({
                 title: 'Keymap',
                 content: `
+                <div class="keymap-scroll">
                 <p>File Management</p>
                 <table>
                     <tr><td><kbd>Alt</kbd> + <kbd>o</kbd></td><td> Open images.<td></tr>
@@ -26,7 +27,7 @@
                 </table>
                 <br>
                 <p>Tools</p>
-                <table> 
+                <table>
                     <tr><td><kbd>Alt</kbd> + <kbd>f</kbd></td><td> Feature Point<td></tr>
                     <tr><td><kbd>Alt</kbd> + <kbd>c</kbd></td><td> Circle<td></tr>
                     <tr><td><kbd>Alt</kbd> + <kbd>e</kbd></td><td> Ellipse<td></tr>
@@ -37,10 +38,11 @@
                     <tr><td><kbd>Alt</kbd> + <kbd>+</kbd></td><td> Zoom<td></tr>
                     <tr><td><kbd>Alt</kbd> + <kbd>l</kbd></td><td> Light<td></tr>
                 </table>
+                </div>
                 `,
                 escapeKey: true,
                 backgroundDismiss: true,
-                columnClass: 'col-md-8 col-md-offset-4 col-xs-4 col-xs-offset-8',
+                columnClass: 'medium',
             });
         }
     </script>
