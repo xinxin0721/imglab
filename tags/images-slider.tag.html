@@ -5,19 +5,19 @@
         }
     </style>
     <div style="width: 50px;  text-align: center; padding: 10px;">
-        <label class="btn-bs-file">
+        <label class="btn-bs-file" title="Import Images (Alt+O)" tabindex="0">
             <i class="icon-picture" style="font-size: 1.5em"></i>
             <input id="browseImages" type="file" class="filebutton" accept="image/*" onchange={ readImageFiles }
                 multiple />
         </label>
 
-        <label class="btn-bs-file">
+        <label class="btn-bs-file" title="Import Folder (Ctrl+Alt+O)" tabindex="0">
             <i class="icon-folder-open-empty" style="font-size: 1.5em"></i>
             <input type="file" id="image_folder" webkitdirectory mozdirectory msdirectory odirectory directory
                 onchange={ readImageFiles }>
         </label>
     </div>
-    <div id="leftpaddle" class="align-middle" style="height: 100%;">
+    <div id="leftpaddle" class="align-middle" title="Scroll Left" tabindex="0" style="height: 100%;">
         <span style="width: 50px; height: 90px;">
             <i class="icon-left-open" style="font-size: 1.5em"></i>
         </span>
@@ -27,11 +27,11 @@
             <!-- <span each={ thumbnails } class="d-inline-block">
                             <span class="delete" onclick={ deleteThumbnail }></span> -->
             <img id="thumbnail_{index}" each={ thumbnail,index in thumbnails } src={ thumbnail.src } label={
-                thumbnail.name } title={ thumbnail.name } width={thumbnailWidth} onclick={ loadIntoWorkArea}>
+                thumbnail.name } title={ thumbnail.name } width={thumbnailWidth} tabindex="0" onclick={ loadIntoWorkArea}>
             <!-- </span> -->
         </div>
     </div>
-    <div id="rightpaddle" class="align-middle" style="height: 100%;">
+    <div id="rightpaddle" class="align-middle" title="Scroll Right" tabindex="0" style="height: 100%;">
         <span style="width: 50px; height: 90px;">
             <i class="icon-right-open" style="font-size: 1.5em"></i>
         </span>
@@ -173,6 +173,8 @@
         }
 
         function loadIntoWorkArea(e) {
+            $(".thumbnail-selected").removeClass("thumbnail-selected");
+            $("#thumbnail_" + e.item.index).addClass("thumbnail-selected");
             imgSelected = tag.thumbnails[e.item.index];
 
             let preZoom = localStorage.getItem("zoom");

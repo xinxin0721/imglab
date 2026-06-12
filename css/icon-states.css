@@ -1,0 +1,47 @@
+/* ===================================================
+   icon-states.css — 图标控件统一视觉状态
+   hover tooltip / focus-visible 轮廓 / selected 样式
+   所有属性均不影响盒模型尺寸，不会导致布局跳动
+   =================================================== */
+
+/* --- 键盘 focus 统一轮廓 --- */
+.tool-button:focus-visible,
+.dropbtn:focus-visible,
+.btn-bs-file:focus-visible,
+.zoom-button:focus-visible,
+#leftpaddle:focus-visible,
+#rightpaddle:focus-visible,
+shortcuts > i:focus-visible,
+.photolist img:focus-visible {
+    outline: 2px solid #5bc0de;
+    outline-offset: -2px;
+}
+
+/* --- 工具栏按钮 hover / selected（从 toolbox.tag.html 迁移） --- */
+.tool-selected {
+    background: coral;
+}
+
+.tool-button:not(.tool-selected):hover {
+    background: grey;
+}
+
+/* --- 缩放按钮 hover（从 zoom-action.tag.html 迁移） --- */
+.zoom-button:not(.zoom-selected):hover {
+    background: grey;
+}
+
+/* --- 补齐缺失的 hover — 半透明白色叠加，适配深色背景 --- */
+shortcuts > i:hover,
+.btn-bs-file:hover,
+#leftpaddle:hover,
+#rightpaddle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+/* --- 当前选中缩略图 --- */
+.photolist img.thumbnail-selected {
+    opacity: 1 !important;
+    box-shadow: 0 0 0 2px #5bc0de;
+}
