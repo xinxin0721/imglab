@@ -1,0 +1,128 @@
+/* 响应式布局 - 小屏幕适配 (<768px) */
+@media (max-width: 767px) {
+
+    /* === 全局防横滚 === */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    /* === 顶部菜单栏微调 === */
+    #menubar span[style*="font-size: 2em"] {
+        font-size: 1.3em !important;
+    }
+    #menubar img[src*="imglab_logo"] {
+        height: 36px !important;
+    }
+
+    /* === 主布局容器：横排 → 纵排 === */
+    #main-layout {
+        flex-direction: column !important;
+        overflow-x: hidden;
+    }
+
+    /* === 工具栏：纵向侧栏 → 横向紧凑条 === */
+    #toolbar {
+        flex-direction: row !important;
+        width: 100%;
+        height: auto;
+        flex-shrink: 0;
+        justify-content: space-around;
+        align-items: center;
+        border-right: none !important;
+        border-bottom: 1px solid grey;
+        border-left: none !important;
+    }
+    #toolbar toolbox {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+    #toolbar .toolbox-border-top {
+        border-top: none;
+        border-left: 1px solid grey;
+        margin-top: 0 !important;
+        margin-left: auto;
+    }
+    #toolbar .tool-button {
+        margin: 4px 6px;
+        font-size: 0.75em;
+    }
+    #toolbar .tool-button > div {
+        display: none;
+    }
+    #toolbar .tool-icon {
+        width: 24px;
+        font-size: 1.2em;
+        margin: 0;
+    }
+
+    /* === 中央列：全宽自适应 === */
+    #center-column {
+        width: 100% !important;
+        flex: 1;
+        min-height: 0;
+    }
+
+    /* === 画布工作区包裹层：弹性填充 === */
+    .workarea-wrapper {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* === 画布容器：高度由 flex 父级控制 === */
+    #canvas-container {
+        height: 100% !important;
+    }
+
+    /* === 图片滑条区域 === */
+    #center-column > .grey-border.mt-auto {
+        height: 80px !important;
+        flex-shrink: 0;
+        margin: 0 !important;
+    }
+    images-slider > div:first-child {
+        width: 40px !important;
+        padding: 5px !important;
+    }
+    images-slider .photolist-wrapper {
+        width: calc(100% - 120px) !important;
+        height: 70px !important;
+    }
+    images-slider .left-paddle,
+    images-slider .right-paddle {
+        width: 28px;
+        height: 70px;
+    }
+
+    /* === 右侧标签面板 → 底部全宽面板 === */
+    #sidebar {
+        width: 100% !important;
+        max-height: 35vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+        border-left: none !important;
+        border-top: 1px solid grey;
+        padding: 4px 8px !important;
+    }
+
+    /* === 插件窗口：约束在视口内 === */
+    #plugin-window {
+        left: 5px !important;
+        right: 5px;
+        max-width: calc(100vw - 10px);
+        box-sizing: border-box;
+    }
+
+    /* === jquery-confirm 对话框适配 === */
+    .jconfirm-box {
+        max-width: 95vw !important;
+        width: auto !important;
+    }
+
+    /* === Actionbar 固定不收缩 === */
+    #center-column > div:first-child {
+        flex-shrink: 0;
+    }
+}

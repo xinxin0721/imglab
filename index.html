@@ -20,6 +20,7 @@
 	<meta name="msapplication-TileColor" content="#ffffff">
 	<meta name="msapplication-TileImage" content="img/favicons/ms-icon-144x144.png">
 	<meta name="theme-color" content="#ffffff">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-4812VFLT3M"></script>
@@ -46,6 +47,7 @@
 	<link rel="stylesheet" href="css/imglabfonts.css">
 	<link rel="stylesheet" href="css/jquery-editable-select.min.css">
 	<link rel="stylesheet" href="css/taggle.min.css">
+	<link rel="stylesheet" href="css/responsive.css">
 
 	<script src="js/thirdparty/jquery.min.js"></script>
 	<script src="js/thirdparty/jquery-confirm.min.js"></script>
@@ -89,16 +91,16 @@
 		<!-- End of Menubar -->
 	</div>
 	<div class="flex-row">
-		<div class="d-flex flex-row" style="height: calc(100vh - 50px);">
+		<div id="main-layout" class="d-flex flex-row" style="height: calc(100vh - 50px);">
 			<div id="toolbar" class="d-flex flex-column overlay-color grey-border">
 				<toolbox tools="labelling"></toolbox>
 				<toolbox class="mt-auto toolbox-border-top" tools="canvas"></toolbox>
 			</div>
-			<div class="d-flex flex-column base-color" style="width: 100vw">
+			<div id="center-column" class="d-flex flex-column base-color" style="width: 100vw">
 				<div>
 					<actionbar></actionbar>
 				</div>
-				<div>
+				<div class="workarea-wrapper">
 					<workarea></workarea>
 				</div>
 				<div class="grey-border mt-auto" style="height: 100px; width: 100%; margin: 0px 2px;">
