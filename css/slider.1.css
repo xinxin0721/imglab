@@ -63,3 +63,36 @@
     float: left;
     position: relative;
 }
+
+/* Responsive slider for small viewports */
+@media (max-width: 768px) {
+    .input-bar {
+        width: 100% !important;
+        overflow: hidden;
+    }
+
+    .left-paddle,
+    .right-paddle {
+        width: 25px;
+    }
+
+    .photolist-wrapper {
+        width: calc(100% - 60px) !important;
+        overflow: hidden;
+    }
+
+    .photolist-wrapper .photolist {
+        overflow: hidden;
+    }
+
+    .photolist-wrapper .photolist img {
+        padding: 1px;
+        margin: 1px;
+        max-height: 80px;
+    }
+
+    .imgbox {
+        max-width: 100%;
+        overflow: hidden;
+    }
+}

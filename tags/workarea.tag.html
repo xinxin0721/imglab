@@ -160,13 +160,33 @@
         });
 
         this.on('mount', function() {
+            var scaledW = imgSelected.size.scaledWidth;
+            var scaledH = imgSelected.size.scaledHeight;
+
+            // On small viewports, clamp display to container width.
+            // imageScale is updated so drawShape() coordinates stay correct.
+            if (window.innerWidth <= 768) {
+                var containerEl = document.getElementById('canvas-container');
+                var containerW = containerEl ? containerEl.clientWidth : window.innerWidth;
+                if (containerW > 0 && scaledW > containerW) {
+                    var clampedScale = containerW / imgSelected.size.width;
+                    imgSelected.size.imageScale = clampedScale;
+                    scaledW = containerW;
+                    scaledH = Math.floor(imgSelected.size.height * clampedScale);
+                    imgSelected.size.scaledWidth = scaledW;
+                    imgSelected.size.scaledHeight = scaledH;
+                }
+                // Reset zoom flag so next thumbnail click re-applies stored zoom correctly
+                imgSelected.isZoomed = 0;
+            }
+
             $("#canvas-container img").css("opacity", appConfig.imageOpacity || 1)
-            .css({"width": imgSelected.size.scaledWidth, "height": imgSelected.size.scaledHeight});
+            .css({"width": scaledW, "height": scaledH});
 
             // this is needed so that everytime workarea remounts the scale are correct
-            $("#work-canvas").attr({"width": imgSelected.size.scaledWidth, "height": imgSelected.size.scaledHeight});
+            $("#work-canvas").attr({"width": scaledW, "height": scaledH});
 
-            myCanvas = new SVG('work-canvas').size(imgSelected.size.scaledWidth, imgSelected.size.scaledHeight)
+            myCanvas = new SVG('work-canvas').size(scaledW, scaledH)
 
             drawOnCanvas();
 

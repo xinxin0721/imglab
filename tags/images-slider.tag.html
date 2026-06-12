@@ -3,6 +3,36 @@
         input[type='file'] {
             display: none;
         }
+        @media (max-width: 768px) {
+            images-slider {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+                overflow: hidden !important;
+                align-items: center;
+            }
+            images-slider .photolist-wrapper {
+                width: calc(100% - 130px) !important;
+                overflow: hidden !important;
+                flex-shrink: 1;
+            }
+            images-slider .photolist {
+                overflow: hidden;
+                white-space: nowrap;
+            }
+            images-slider .photolist img {
+                max-height: 80px;
+                max-width: 80px;
+            }
+            images-slider #leftpaddle,
+            images-slider #rightpaddle {
+                flex-shrink: 0;
+            }
+            images-slider #leftpaddle span,
+            images-slider #rightpaddle span {
+                width: 30px !important;
+            }
+        }
     </style>
     <div style="width: 50px;  text-align: center; padding: 10px;">
         <label class="btn-bs-file">

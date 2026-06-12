@@ -85,6 +85,183 @@
     font-size: 5em;
 }
 
-#featurepopup .summary { 
+#featurepopup .summary {
     font-size: small;
+}
+
+/* ========================================
+   Responsive layout for viewports ≤ 768px
+   ======================================== */
+@media (max-width: 768px) {
+    /* Universal box-sizing & prevent horizontal scroll */
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+        width: 100% !important;
+    }
+
+    /* ---- Menubar: compact ---- */
+    #menubar {
+        font-size: 0.85rem;
+    }
+    #menubar .btn-info {
+        display: none !important;
+    }
+    #menubar span[style*="font-size: 2em"] {
+        font-size: 1.2em !important;
+    }
+    #menubar img {
+        height: 32px !important;
+    }
+
+    /* ---- Stack main layout vertically ---- */
+    .flex-row > .d-flex.flex-row {
+        flex-direction: column !important;
+        height: calc(100vh - 50px) !important;
+        overflow: hidden;
+        width: 100% !important;
+    }
+
+    /* ---- Toolbar: compact horizontal icon strip ---- */
+    #toolbar {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-height: 50px;
+        padding: 2px 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+    #toolbar toolbox {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        flex: 0 0 auto;
+        align-items: center;
+    }
+    #toolbar toolbox.mt-auto {
+        margin-top: 0 !important;
+        margin-left: auto;
+        border-top: none !important;
+        border-left: 1px solid grey;
+        padding-left: 4px;
+    }
+    #toolbar .tool-button {
+        margin: 2px 4px !important;
+        padding: 4px 6px !important;
+        font-size: 0.7em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-width: 36px;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    #toolbar .tool-icon {
+        width: 18px !important;
+        font-size: 1.1em !important;
+        margin: 0 !important;
+        display: block;
+    }
+
+    /* ---- Center column: full width, no overflow ---- */
+    .flex-row > .d-flex.flex-row > .d-flex.flex-column.base-color {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* ---- Actionbar: compact, no overflow ---- */
+    #actionbar {
+        height: 36px !important;
+        overflow: hidden !important;
+        padding: 2px 4px !important;
+    }
+
+    /* ---- Canvas container: constrain, hide horizontal overflow ---- */
+    #canvas-container {
+        height: calc(100vh - 240px) !important;
+        overflow: auto !important;
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Constrain large images to viewport width */
+    #canvas-container img,
+    #canvas-container #img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* SVG canvas must not exceed container */
+    #work-canvas {
+        max-width: 100% !important;
+    }
+
+    /* ---- Sidebar (label panel): below canvas area, scrollable ---- */
+    #sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 auto !important;
+        max-height: 30vh;
+        overflow-y: auto;
+        overflow-x: hidden !important;
+        border-top: 2px solid grey;
+        -webkit-overflow-scrolling: touch;
+    }
+    #sidebar label-panel {
+        display: block;
+        width: 100%;
+        overflow-x: hidden;
+    }
+    /* Prevent internal elements from overflowing */
+    #sidebar .form-text,
+    #sidebar .input-group,
+    #sidebar .tagarea,
+    #sidebar select,
+    #sidebar input[type="text"] {
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+    #sidebar #category-select-box {
+        width: 100% !important;
+    }
+
+    /* ---- Plugin window: constrained, scrollable ---- */
+    #plugin-window {
+        left: 2% !important;
+        right: 2% !important;
+        max-width: 96vw !important;
+        width: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        max-height: 70vh;
+    }
+    #plugin-window #plugin-content {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* ---- Bottom slider container: full width, no overflow ---- */
+    .flex-row > .d-flex.flex-row > .d-flex.flex-column.base-color > .grey-border {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* ---- Snackbar: centered ---- */
+    #snackbar {
+        max-width: 90vw !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
 }
