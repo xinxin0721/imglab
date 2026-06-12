@@ -2,17 +2,34 @@
     <style>
         .attribute-name{
             width: 30%;
+            min-width: 0;
+            overflow: hidden;
         }
         .attribute-value{
             width: 65%;
+            min-width: 0;
+            overflow: hidden;
         }
         .del-attribute{
             width: 5%;
             cursor: pointer;
+            flex-shrink: 0;
         }
         input[type="text"]{
             border: 0px;
             padding: 1px;
+            min-width: 0;
+        }
+        .form-inline {
+            flex-wrap: nowrap;
+        }
+        /* Constrain autocomplete within sidebar */
+        .ui-autocomplete {
+            max-width: 280px;
+            max-height: 150px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 110;
         }
     </style>
     <div class="clearfix">Attributes<button class="btn btn-sm float-right" onclick={addAttributeRow}>+</button></div>
@@ -44,7 +61,7 @@
                     //so that only remaining attributes can be displayed as hint
                     source: Object.keys( suggestedAttributes ),
                     appendTo: $(e.target).parent() ,
-                    position: { at: "left bottom", of: $(e.target) },
+                    position: { at: "left bottom", of: $(e.target), collision: "flipfit" },
                     messages: {
                         noResults: '',
                         results: function() {}
@@ -65,7 +82,7 @@
                     $(e.target).autocomplete({
                         source : suggestedAttributes[ attrLbl ],
                         appendTo: $(e.target).parent() ,
-                        position: { at: "left bottom", of: $(e.target) },
+                        position: { at: "left bottom", of: $(e.target), collision: "flipfit" },
                         messages: {
                             noResults: '',
                             results: function() {}
