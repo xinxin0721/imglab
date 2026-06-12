@@ -1,9 +1,8 @@
 <settings-window>
     <style>
         #settings-wrapper {
-            min-height: 500px;
+            min-height: 250px;
             overflow-x: hidden;
-            /* min-width: 400px; */
         }
 
         .buttonGeneralData {
@@ -22,6 +21,18 @@
             padding-top: 5px;
             border-width: 0px 0px 1px 0px;
             border-color: gray;
+        }
+
+        #settings-wrapper input[type="text"] {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 576px) {
+            #settings-wrapper .setting .col-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
         }
     </style>
     <div id="settings-wrapper">

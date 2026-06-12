@@ -23,6 +23,7 @@ function selectFileTypeToSave(){
                 <div>`,
         escapeKey: true,
         backgroundDismiss: true,
+        columnClass: 'col-11 col-md-4 offset-md-4',
     });
 }
 

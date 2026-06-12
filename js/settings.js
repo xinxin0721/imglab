@@ -13,8 +13,7 @@ function displaySettingsModal(){
         content : '<settings-window></settings-window>',
         escapeKey: true,
         backgroundDismiss: true,
-        useBootstrap : false,
-        boxWidth : 470,
+        columnClass: 'col-12 col-md-6 offset-md-3',
         onContentReady: function(){
             riot.mount('settings-window');
         }

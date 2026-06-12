@@ -55,7 +55,8 @@
 
 .savebtn {
     margin: 10px;
-    width: 150px;
+    max-width: 150px;
+    width: 100%;
 }
 
 i{
@@ -143,6 +144,19 @@ ul.ui-menu{
     display: none;
 }
 .ui-helper-hidden {
-    display: none; 
+    display: none;
 }
 /* End JQUERY autocomplete */
+
+/* Responsive modal styles */
+@media (max-width: 768px) {
+    .jconfirm .jconfirm-content-pane {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .jconfirm .jconfirm-box {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
