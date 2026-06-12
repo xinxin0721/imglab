@@ -73,6 +73,31 @@
           cursor: pointer
         }
 
+        label-panel {
+            display: block;
+            height: 100%;
+        }
+
+        .label-panel-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .label-panel-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .label-panel-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        .li-fpoints input.form-control {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
     </style>
     <div class="d-flex flex-column" style="height: 100%;">
         <div ref="category-data" class="mb-2 mt-2">
@@ -85,26 +110,28 @@
             Label Name
             <input type="text" class="form-text w-100" value="{ targetShape.label }" onchange={updateLabel} placeholder="Label the shape, Eg: face, clock ..">
         </div>
-        <div ref="label-data" class="mb-2 mt-2">
-            <attributes-list attributes={targetShape.attributes}></attributes-list>
-        </div>
-        <div ref="label-data" class="mb-2 mt-2">
-            Tags <small>(separated by comma)</small>
-            <div id="tags-input-box" class="input tagarea clearfix"></div>
-        </div>
-        <p class="mb-2">Feature Points  <small>{ this.targetShape.featurePoints.length }</small></p>
-        <div id="feature-points-list" >
-            <ul id="fpoints-list">
-                <li class="li-fpoints grey-border" each={fPoint,fid in targetShape.featurePoints}>
-                    <div class="input-group small">
-                        <span class={selectedPoint: fPoint.id === this.opts.pointId, input-group-addon: true, drag-handler: fPoint.id !== this.opts.pointId} onclick={updateFPointSelected}></span>
-                        <input type="text" class="form-control" value="{ fPoint.label }" onchange={updateFPointLabel} placeholder="Label the feature point">
-                        <div class="input-group-btn" onclick={deleteTag}>
-                            <i class="icon icon-trash-empty"></i>
+        <div class="label-panel-scroll">
+            <div ref="label-data" class="mb-2 mt-2">
+                <attributes-list attributes={targetShape.attributes}></attributes-list>
+            </div>
+            <div ref="label-data" class="mb-2 mt-2">
+                Tags <small>(separated by comma)</small>
+                <div id="tags-input-box" class="input tagarea clearfix"></div>
+            </div>
+            <p class="mb-2">Feature Points  <small>{ this.targetShape.featurePoints.length }</small></p>
+            <div id="feature-points-list" >
+                <ul id="fpoints-list">
+                    <li class="li-fpoints grey-border" each={fPoint,fid in targetShape.featurePoints}>
+                        <div class="input-group small">
+                            <span class={selectedPoint: fPoint.id === this.opts.pointId, input-group-addon: true, drag-handler: fPoint.id !== this.opts.pointId} onclick={updateFPointSelected}></span>
+                            <input type="text" class="form-control" value="{ fPoint.label }" onchange={updateFPointLabel} placeholder="Label the feature point">
+                            <div class="input-group-btn" onclick={deleteTag}>
+                                <i class="icon icon-trash-empty"></i>
+                            </div>
                         </div>
-                    </div>
-                </li>
-            </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
     <script>
