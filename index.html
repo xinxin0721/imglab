@@ -90,11 +90,11 @@
 	</div>
 	<div class="flex-row">
 		<div class="d-flex flex-row" style="height: calc(100vh - 50px);">
-			<div id="toolbar" class="d-flex flex-column overlay-color grey-border">
+			<div id="toolbar" class="d-flex flex-column overlay-color grey-border" style="flex-shrink: 0;">
 				<toolbox tools="labelling"></toolbox>
 				<toolbox class="mt-auto toolbox-border-top" tools="canvas"></toolbox>
 			</div>
-			<div class="d-flex flex-column base-color" style="width: 100vw">
+			<div class="d-flex flex-column base-color" style="flex: 1; min-width: 0; overflow: hidden;">
 				<div>
 					<actionbar></actionbar>
 				</div>
@@ -105,7 +105,7 @@
 					<images-slider thumbnail_width="90px" class="mt-auto"></images-slider>
 				</div>
 			</div>
-			<div id="sidebar" class="p-2 overlay-color grey-border" style="width: 350px;">
+			<div id="sidebar" class="p-2 overlay-color grey-border" style="width: 350px; flex-shrink: 0;">
 				<label-panel></label-panel>
 			</div>
 		</div>
