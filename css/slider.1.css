@@ -1,6 +1,6 @@
 
 .input-bar {
-    width: calc(100vw - 400px);
+    width: 100%;
     height: 100px;
     padding: 8px 4px;
     /* margin: 10px auto;

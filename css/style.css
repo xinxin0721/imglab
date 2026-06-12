@@ -85,6 +85,37 @@
     font-size: 5em;
 }
 
-#featurepopup .summary { 
+#featurepopup .summary {
     font-size: small;
+}
+
+/* Prevent page-level horizontal overflow */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Main layout flex container */
+.main-layout {
+    height: calc(100vh - 50px);
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+/* Constrain all columns to viewport */
+#toolbar {
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+#sidebar {
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+/* Canvas container: images scroll inside only */
+#canvas-container {
+    max-width: 100%;
+    overflow: auto;
 }
