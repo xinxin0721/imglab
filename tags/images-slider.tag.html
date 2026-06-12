@@ -5,13 +5,13 @@
         }
     </style>
     <div style="width: 50px;  text-align: center; padding: 10px;">
-        <label class="btn-bs-file">
+        <label class="btn-bs-file" title="Open images (Alt + O)">
             <i class="icon-picture" style="font-size: 1.5em"></i>
             <input id="browseImages" type="file" class="filebutton" accept="image/*" onchange={ readImageFiles }
                 multiple />
         </label>
 
-        <label class="btn-bs-file">
+        <label class="btn-bs-file" title="Open folder (Ctrl + Alt + O)">
             <i class="icon-folder-open-empty" style="font-size: 1.5em"></i>
             <input type="file" id="image_folder" webkitdirectory mozdirectory msdirectory odirectory directory
                 onchange={ readImageFiles }>

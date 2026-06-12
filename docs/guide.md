@@ -40,7 +40,7 @@ Use the following shortcuts to speed up your work and save yourself some clickin
 *File Management:*
 
 * Alt + O : Open images.
-* Shift + Alt + O : Open image folder.
+* Ctrl + Alt + O : Open image folder.
 * Ctrl + I : Import data file.
 * Ctrl + E : Export data file.
 * Alt + Left/Right Arrow : Navigate through images in the slider.
@@ -50,6 +50,8 @@ Use the following shortcuts to speed up your work and save yourself some clickin
 * Del : Delete selected shapes or feature points.
 * Enter : Confirm action.
 * Alt + A : Select all shapes.
+* Ctrl + C : Copy selected shapes.
+* Ctrl + V : Paste copied shapes.
 * Ctrl + Directional Arrow : Move the currently selected shape in the corresponding direction.
 
 *Toolbar Shortcuts:*
@@ -60,9 +62,6 @@ Use the following shortcuts to speed up your work and save yourself some clickin
 * Alt + P : Polygon
 * Alt + M : Move
 * Alt + L : Light
-* Alt + E : Ellipse
-* Alt + + (Plus key) : Zoom
-* Alt + W : Magic wand
 
 ![Hotkeys](/img/imglab-hotkeys.gif)
 

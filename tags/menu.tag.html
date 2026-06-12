@@ -15,14 +15,22 @@
     <div class="dropdown" >
         <div class="dropbtn"><i class="icon-menu" ></i></div>
         <div class="dropdown-content">
+            <a href="#" onclick={openImages}>
+                <label>Open Images</label>
+                <span>Alt + o</span>
+            </a>
+            <a href="#" onclick={openFolder}>
+                <label>Open Folder</label>
+                <span>Ctrl + Alt + o</span>
+            </a>
             <a href="#" >
-                <label class="btn-bs-file">Open
+                <label class="btn-bs-file">Import
                     <input id="browse" type="file" class="filebutton" accept=".fpp,.nimn,.xml,.json" onchange={openFile}  />
                 </label>
                 <span>Ctrl + i</span>
             </a>
             <a href="#" id="save" onclick={saveFile}>
-              <label>Save</label>
+              <label>Export</label>
               <span>Ctrl + e</span>
             </a>
             <a href="#" onclick={openSettings}>Settings</a>
@@ -32,6 +40,14 @@
         this.openFile = function(e){
             readDataFile(e);
             //openDataFile()
+        }
+
+        this.openImages = function(e){
+            document.getElementById('browseImages').click();
+        }
+
+        this.openFolder = function(e){
+            document.getElementById('image_folder').click();
         }
 
         this.saveFile = function(){
